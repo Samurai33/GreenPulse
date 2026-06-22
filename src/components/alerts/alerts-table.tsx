@@ -1,6 +1,6 @@
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-import { Badge } from "@/components/ui/badge";
+import { Badge, type BadgeProps } from "@/components/ui/badge";
 import { useTranslation } from "react-i18next";
 import { 
   Table,
@@ -49,7 +49,7 @@ export function AlertsTable({ alerts, className }: AlertsTableProps) {
     }
   };
 
-  const getSeverityColor = (severity: string) => {
+  const getSeverityColor = (severity: string): NonNullable<BadgeProps["variant"]> => {
     switch (severity) {
       case 'critical':
         return 'destructive';
@@ -107,7 +107,7 @@ export function AlertsTable({ alerts, className }: AlertsTableProps) {
                 <TableCell>
                   <div className="flex items-center gap-2">
                     <Badge 
-                      variant={getSeverityColor(alert.severity) as any}
+                      variant={getSeverityColor(alert.severity)}
                       className="gap-1"
                     >
                       {getSeverityIcon(alert.severity)}

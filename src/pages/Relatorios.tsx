@@ -21,6 +21,7 @@ import {
   Eye,
   RefreshCw
 } from "lucide-react";
+import type { LucideIcon } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
 
 interface ReportConfig {
@@ -28,7 +29,7 @@ interface ReportConfig {
   title: string;
   description: string;
   formats: string[];
-  icon: any;
+  icon: LucideIcon;
 }
 
 export default function Relatorios() {
@@ -90,7 +91,7 @@ export default function Relatorios() {
       await new Promise(resolve => setTimeout(resolve, 2000));
       
       // Create mock data based on report type
-      let data: any[] = [];
+      let data: Array<Record<string, string | number>> = [];
       let filename = '';
       
       switch (reportType) {

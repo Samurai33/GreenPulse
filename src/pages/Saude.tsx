@@ -3,7 +3,7 @@ import { DashboardLayout } from "@/components/layout/dashboard-layout";
 import { KpiCard } from "@/components/ui/kpi-card";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, Legend } from 'recharts';
-import { Badge } from "@/components/ui/badge";
+import { Badge, type BadgeProps } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { useTranslation } from "react-i18next";
 import { 
@@ -128,7 +128,7 @@ export default function Saude() {
     packet_loss: sreData.hardware.network.packet_loss_pct[sreData.hardware.network.packet_loss_pct.length - 1],
   };
 
-  const getSeverityColor = (severity: string) => {
+  const getSeverityColor = (severity: string): NonNullable<BadgeProps["variant"]> => {
     switch (severity) {
       case 'critical': return 'destructive';
       case 'high': return 'destructive';
@@ -446,7 +446,7 @@ export default function Saude() {
                     <TableCell className="font-mono text-sm">{incident.id}</TableCell>
                     
                     <TableCell>
-                      <Badge variant={getSeverityColor(incident.sev) as any}>
+                      <Badge variant={getSeverityColor(incident.sev)}>
                         {incident.sev.toUpperCase()}
                       </Badge>
                     </TableCell>
