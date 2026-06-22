@@ -2,6 +2,18 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { AreaChart, Area, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, Legend } from 'recharts';
 import { Badge } from "@/components/ui/badge";
 
+interface TooltipEntry {
+  color?: string;
+  dataKey?: string | number;
+  value?: number;
+}
+
+interface EnergyTooltipProps {
+  active?: boolean;
+  payload?: TooltipEntry[];
+  label?: string;
+}
+
 interface EnergyData {
   ts: string;
   solar_kwh: number;
@@ -38,14 +50,14 @@ export function EnergyAreaChart({ data, className }: EnergyAreaChartProps) {
 
   const solarPercentage = ((totals.solar / (totals.solar + totals.grid)) * 100).toFixed(1);
 
-  const CustomTooltip = ({ active, payload, label }: any) => {
+  const CustomTooltip = ({ active, payload, label }: EnergyTooltipProps) => {
     if (active && payload && payload.length) {
       return (
         <div className="rounded-lg border bg-background p-3 shadow-md">
           <p className="font-medium mb-2">{`Horário: ${label}`}</p>
-          {payload.map((entry: any, index: number) => (
+          {payload.map((entry, index) => (
             <p key={index} style={{ color: entry.color }} className="text-sm">
-              {`${entry.dataKey}: ${entry.value.toFixed(2)} kWh`}
+              {`${entry.dataKey}: ${Number(entry.value).toFixed(2)} kWh`}
             </p>
           ))}
         </div>
